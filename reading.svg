@@ -1,0 +1,98 @@
+<svg xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewBox="0 0 520 260">
+  <style>
+    .detail { color: #26221e }
+    @media (prefers-color-scheme: dark) {
+      .detail { color: #ffdeac }
+    }
+  </style>
+  <defs>
+    <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse">
+      <circle cx="2" cy="2" r=".85" fill="#cf4c20"/>
+    </pattern>
+    <pattern id="hatch" width="5" height="5" patternTransform="rotate(35)" patternUnits="userSpaceOnUse">
+      <path d="M1 0v5" stroke="#302921" stroke-width="1.2"/>
+    </pattern>
+    <path id="glint" d="M0-15Q2-2 12 0Q2 2 0 15Q-2 2-12 0Q-2-2 0-15"/>
+    <g id="volume" stroke="#26221e" stroke-width="3" stroke-linejoin="round">
+      <path d="M0 0H116Q131 0 131 14T116 28H0V24H5V4H0Z" fill="currentColor"/>
+      <path d="M5 4H110Q102 14 110 24H5Q10 14 5 4Z" fill="#fff6dd"/>
+      <path d="M10 9H69M27 14h76M10 19h44" fill="none" stroke-width="1.3"/>
+    </g>
+  </defs>
+  <g id="scene" stroke-linecap="round" stroke-linejoin="round">
+    <circle cx="258" cy="135" r="118" fill="#ffcf91"/>
+    <circle cx="258" cy="135" r="118" fill="url(#dots)" opacity=".55"/>
+    <ellipse cx="266" cy="236" rx="220" ry="10" fill="url(#hatch)"/>
+    <g fill="#f55e28">
+      <use xlink:href="#glint" transform="translate(119 79) scale(1.35)"/>
+      <use xlink:href="#glint" transform="translate(438 53)"/>
+      <use xlink:href="#glint" transform="translate(56 150) scale(.7)"/>
+      <circle cx="141" cy="48" r="3"/><circle cx="464" cy="107" r="3"/>
+    </g>
+    <g class="detail" fill="currentColor">
+      <use xlink:href="#glint" transform="translate(88 102) scale(.6)"/>
+      <use xlink:href="#glint" transform="translate(382 37) scale(.55)"/>
+      <path d="M155 111v-23l22-6v24h-4V91l-14 4v16Z"/>
+      <ellipse cx="151" cy="112" rx="8" ry="5" transform="rotate(-22 151 112)"/>
+      <ellipse cx="169" cy="107" rx="8" ry="5" transform="rotate(-22 169 107)"/>
+    </g>
+    <!-- Film slate -->
+    <g transform="translate(348 99) rotate(10)" stroke="#26221e" stroke-width="3">
+      <rect width="104" height="77" rx="5" fill="#26221e"/>
+      <g transform="rotate(-24 2 0)">
+        <rect y="-17" width="104" height="17" rx="2" fill="#26221e"/>
+        <path d="M12-15h13L15-2H2ZM38-15h13L41-2H28ZM64-15h13L67-2H54ZM90-15h12L93-2H80Z" fill="#fff9ea" stroke="none"/>
+      </g>
+      <path d="M2 2h13l10 13H12ZM28 2h13l10 13H38ZM54 2h13l10 13H64ZM80 2h13l10 13H90Z" fill="#fff9ea" stroke="none"/>
+      <path d="M8 22H96M8 46H96M8 63H96M37 46V63M68 46V63" fill="none" stroke="#fff9ea" stroke-width="2"/>
+      <path d="M16 34h37" stroke="#ff6733"/>
+    </g>
+    <use xlink:href="#volume" transform="translate(332 207)" color="#fd602b"/>
+    <use xlink:href="#volume" transform="translate(454 178) scale(-1 1)" color="#ffc65d"/>
+    <path d="M414 190v28l8-6 8 6v-28Z" stroke="#26221e" stroke-width="2.5" fill="#fa6029"/>
+    <!-- The reader -->
+    <g stroke="#24211e" stroke-width="4">
+      <path d="M179 225Q151 190 205 150L196 121L195 55Q195 43 205 50L235 71Q257 66 278 71L307 49Q318 41 317 58L316 115L306 152Q356 177 335 224Z" fill="#24211e"/>
+      <path d="M196 129C146 1 359-24 318 130" fill="none" stroke-width="15"/>
+      <path d="M196 129C146 1 359-24 318 130" fill="none" stroke="#ff692d" stroke-width="7"/>
+      <path d="M204 64l17 12-15 9ZM306 64l-16 12 14 9Z" fill="#ff9b6a" stroke="none"/>
+      <path d="M214 104Q220 88 234 102M276 101Q288 88 296 103" fill="none" stroke="#fff9ea" stroke-width="3"/>
+      <g fill="#fff9ea" stroke="none">
+        <ellipse cx="231" cy="120" rx="17" ry="19"/><ellipse cx="279" cy="120" rx="17" ry="19"/>
+      </g>
+      <ellipse cx="236" cy="125" rx="6" ry="10"/><ellipse cx="274" cy="125" rx="6" ry="10"/>
+      <path d="M250 135h11l-6 6Z" stroke="none" fill="#ff925f"/>
+      <path d="M245 143q4 6 10 0 6 6 10 0" stroke="#fff8e6" stroke-width="2" fill="none"/>
+      <g id="phone" fill="#ff6329">
+        <rect x="169" y="108" width="30" height="46" rx="14"/>
+        <rect x="185" y="102" width="17" height="56" rx="8"/>
+        <path d="M175 125q0-6 4-8M192 110v29" stroke="#ffca8b" stroke-width="3"/>
+      </g>
+      <use xlink:href="#phone" transform="translate(512) scale(-1 1)"/>
+      <path d="M326 154q44 19 4 48" fill="none"/>
+      <path d="M214 139l-16-6m16 12-16 2m99-8 16-6m-16 12 16 2" stroke="#fff3d5" stroke-width="2"/>
+    </g>
+    <!-- Open book -->
+    <g stroke="#24211e" stroke-width="3.5">
+      <path d="M152 163Q208 153 256 180Q300 152 360 163L343 230Q295 224 266 238H246Q215 224 168 230Z" fill="#ff5d27"/>
+      <path d="M166 166l-2-12Q214 145 256 174Q296 146 348 154L345 165Q302 164 256 188Q212 166 166 166Z" fill="#fff8e8"/>
+      <path d="M177 159q43-1 79 22 34-22 78-22M256 176v61" fill="none" stroke-width="2"/>
+      <path d="M239 189l3 38M273 189l-3 38" stroke-width="1.6"/>
+      <use xlink:href="#glint" transform="translate(300 201) scale(.85)" stroke="none" fill="#fff6dc"/>
+      <path d="M193 185l29 5m-28 2 18 3" stroke-width="2"/>
+      <g id="paw">
+        <path d="M157 183c15-8 30 5 25 13 4 6-1 14-6 14-2 8-26 7-28-7q-2-12 9-20Z" fill="#fff7e7"/>
+        <path d="M182 196l-9-2m3 16-6-3" stroke-width="2"/>
+      </g>
+      <use xlink:href="#paw" transform="translate(512) scale(-1 1)"/>
+      <!-- Coffee -->
+      <path d="M85 188q-36-10-23 18 6 11 27 9l-2-9q-24-1-18-10l16 1Z" fill="#fff5dd"/>
+      <path d="M78 178h61q-1 55-15 55H95q-14 0-17-55Z" fill="#ff672e"/>
+      <ellipse cx="108.5" cy="178" rx="30.5" ry="5" fill="#fff6e2"/>
+      <ellipse cx="109" cy="179" rx="23" ry="2.5" fill="#24211e" stroke="none"/>
+      <path d="M109 217C86 201 103 194 109 202 116 193 131 202 109 217" stroke="none" fill="#fff7e3"/>
+      <path d="M100 164c-15-14 14-19 1-35m15 31c-9-8 9-11 3-22" fill="none" class="detail" stroke="currentColor" stroke-width="2.7"/>
+      <path class="detail" stroke="currentColor" d="M39 235h432m8 0h13m-473 0h10"/>
+    </g>
+  </g>
+</svg>

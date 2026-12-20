@@ -6,105 +6,26 @@
 <meta name="robots" content="noindex, nofollow">
 <title>ruHenry 的推荐站 · 好站收藏夹</title>
 <meta name="description" content="ruHenry 整理的影视和阅读网站。找电影、追剧、挑小说，也可以收藏常用入口。">
-<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%233662ed'/%3E%3Cpath fill='white' d='M9 6H23V26L16 21L9 26Z'/%3E%3C/svg%3E">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='8' fill='%23ed592a'/%3E%3Cpath fill='white' d='M9 6H23V26L16 21L9 26Z'/%3E%3C/svg%3E">
 <script>
-const systemTheme = matchMedia('(prefers-color-scheme: dark)');
-function read(key) { try { return localStorage.getItem('rh.'+key) } catch { return null } }
-function setTheme(mode) {
-  document.documentElement.dataset.theme = mode || (systemTheme.matches?'dark':'light');
-}
-setTheme(read('theme'));
-document.documentElement.classList.add('js');
+  // 在样式加载前恢复主题，避免深色模式闪白。
+  function read(key) {
+    try {
+      return localStorage.getItem('rh.' + key);
+    } catch {
+      return null;
+    }
+  }
+  const systemTheme = matchMedia('(prefers-color-scheme: dark)');
+  function setTheme(mode) {
+    document.documentElement.dataset.theme = ['dark', 'light'].includes(mode)
+      ? mode
+      : (systemTheme.matches ? 'dark' : 'light');
+  }
+  setTheme(read('theme'));
 </script>
-<style>
-:root{color-scheme:light;--bg:#f6f8fc;--paper:#fff;--ink:#172339;--copy:#536079;--aux:#68758b;--rule:#e2e7ef;--blue:#335ee8;--hover:#ebf1ff;--shadow:#19365708}
-:root[data-theme=dark]{color-scheme:dark;--bg:#0e1523;--paper:#182235;--ink:#f0f5ff;--copy:#c0cadd;--aux:#a5b3cb;--rule:#2b394f;--blue:#92b5ff;--hover:#263753;--shadow:#0002}
-*{box-sizing:border-box}
-body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.55 "Segoe UI","PingFang SC","Microsoft YaHei",sans-serif}
-h1,h2,p{margin:0}
-button,input{font:inherit;color:inherit;border:0;background:none;padding:0}
-button,a{touch-action:manipulation;cursor:pointer}
-a{color:inherit;text-decoration:none}
-button,a,.row,.logo,.tabs,.views,.search,.heading{display:flex;align-items:center}
-button,.logo{justify-content:center}
-button,a{gap:8px}
-button:hover,header a:hover,footer a:hover{color:var(--blue)}
-button:focus-visible,a:focus-visible,.search:focus-within{outline:3px solid var(--blue);outline-offset:3px}
-[hidden],html:not(.js) .interactive{display:none!important}
-.icon{width:20px;height:20px;flex:none;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.wrap{width:min(1160px,91%);margin:auto}
-.row{justify-content:space-between}
-header{background:var(--paper);border-bottom:1px solid var(--rule)}
-header .row{height:72px}
-.brand{font-size:1.16rem;letter-spacing:-.5px;font-weight:700;gap:10px}
-.brand b{font:800 1.43rem/1 Arial,sans-serif;letter-spacing:-1px}
-.brand span{margin-left:-5px}
-.submit{font-size:.94rem;font-weight:600;margin-left:auto}
-#theme{height:38px;width:38px;background:var(--bg);border:1px solid var(--rule);margin-left:23px;border-radius:50%}
-[data-theme=dark] .moon,[data-theme=light] .sun{display:none}
-.hero{position:relative;isolation:isolate;overflow:hidden;margin:32px 0 28px;border-radius:22px;background:linear-gradient(115deg,#d4eaff,#8dc8ff);color:#112957}
-canvas{width:100%;height:100%;position:absolute;inset:0;z-index:-2;image-rendering:pixelated}
-.hero:before{position:absolute;content:"";inset:0;background:linear-gradient(95deg,#e5f3fff5 0%,#e5f3ffdb 24%,#e4f3ff00 63%);z-index:-1}
-.intro{padding:43px 0 47px 4.4%}
-h1{font-size:clamp(2.3rem,3.65vw,3.15rem);font-weight:800;line-height:1.3;letter-spacing:.025em;display:flex;align-items:center;gap:15px}
-.intro p{margin:8px 0 26px;color:#385477;font-size:1.06rem;letter-spacing:.045em}
-[data-theme=dark] .hero{background:#172652;color:white}
-[data-theme=dark] .hero:before{background:linear-gradient(95deg,#14244ffa,#14244fc9 29%,transparent 63%)}
-[data-theme=dark] .intro p{color:#d3e2ff}
-.search{width:min(45%,462px);min-height:52px;background:var(--paper);box-shadow:0 5px 16px #29468c11;border-radius:13px;padding:0 14px 0 17px;color:var(--aux);gap:11px}
-input{width:100%;min-width:0;color:var(--ink);outline:none;appearance:none}
-input::-webkit-search-cancel-button{display:none}
-input::placeholder{color:var(--aux)}
-kbd{border:1px solid var(--rule);background:var(--bg);padding:0 8px;line-height:24px;border-radius:6px;font:1rem/1.5 monospace}
-#clear{width:32px;height:40px}
-.tabs{gap:7px}
-.tabs button{border-radius:11px;height:42px;padding:0 17px;color:var(--copy);font-weight:600;font-size:.96rem}
-.tabs button:hover,.views button:hover,.star:hover{background:var(--hover);color:var(--blue)}
-.tabs button[aria-pressed=true]{background:#345fea;color:white;box-shadow:0 3px 7px #315ff429}
-.tabs .icon{width:18px;height:18px}
-.views{gap:2px;border-radius:11px;border:1px solid var(--rule);padding:3px;background:var(--paper)}
-.views button{width:35px;height:32px;border-radius:7px;color:var(--aux)}
-.views [aria-pressed=true]{background:var(--hover);color:var(--blue)}
-.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:18px;margin-top:21px}
-article{position:relative;border-radius:16px;background:var(--paper);border:1px solid var(--rule);box-shadow:0 3px 8px var(--shadow);transition:transform .18s,border-color .18s,box-shadow .18s}
-article:hover{transform:translateY(-3px);border-color:#85a9ff;box-shadow:0 7px 24px #21478112}
-article a{align-items:stretch;flex-direction:column;gap:17px;padding:22px 20px 19px;border-radius:inherit;height:100%}
-.heading{gap:13px;padding-right:24px}
-.logo{width:48px;height:48px;flex:none;border-radius:13px;color:white;font-size:1.75rem;font-weight:bold;overflow:hidden;line-height:1}
-.logo svg{width:100%;height:100%}
-h2{font-size:1.14rem;line-height:1.5;letter-spacing:-.02em}
-small{display:block;color:var(--aux);font-size:.82rem;line-height:1.6;overflow-wrap:anywhere}
-article p{font-size:.95rem;text-wrap:pretty;line-height:1.65;color:var(--copy)}
-.star{position:absolute;top:13px;right:10px;width:40px;height:40px;border-radius:50%;color:#8996aa}
-.star[aria-pressed=true] .icon{fill:#ffcc49;stroke:#dc900e}
-.grid.list{grid-template-columns:1fr;gap:10px}
-.list a{flex-direction:row;align-items:center;padding:14px 60px 14px 20px}
-.list .heading{width:240px;flex:none}
-.list .star{top:calc(50% - 20px)}
-#empty{text-align:center;padding:50px 10px;color:var(--copy)}
-#reset{margin:16px auto 0;color:var(--blue);font-weight:600}
-footer{margin-top:44px;padding:22px 0 32px;border-top:1px solid var(--rule);color:var(--aux);font-size:.88rem}
-.sr{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden;white-space:nowrap}
-#toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:var(--ink);color:var(--paper);border-radius:10px;padding:10px 18px;font-size:.9rem;text-align:center;min-width:min(280px,90%)}
-#toast:empty{display:none}
-@media(max-width:1090px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.intro{padding-block:35px}.search{width:50%}}
-@media(max-width:850px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.tabs button{padding:0 11px}.tabs{gap:1px}.intro{padding-block:25px}.search{min-height:46px;width:54%}.intro p{font-size:.96rem}.hero{margin:22px 0}}
-@media(max-width:680px){
- header .row{height:62px}.brand span,.submit .icon,kbd,.tabs .icon{display:none}.brand{gap:6px}.brand b{font-size:1.27rem}#theme{margin-left:14px}
- .hero{border-radius:16px;margin:18px 0}.intro{padding:25px 18px 17px}.intro p{font-size:.9rem;max-width:48%;margin:9px 0 40px;letter-spacing:0;text-wrap:balance}
- h1{font-size:clamp(1.55rem,6.5vw,2rem);gap:4px}h1 svg{width:23px}
- .search{width:100%;padding:0 10px;min-height:44px;border-radius:10px}.search input{font-size:1rem}
- .tabs{flex:1;justify-content:space-between;gap:0}.tabs button{padding:0 9px;font-size:.88rem;height:38px}.tabs span{display:none}
- .views{margin-left:8px;border:0;background:none;padding:0}.views button[aria-pressed=true]{display:none}
- .grid{margin-top:15px;gap:10px}
- article a{padding:14px;gap:10px}.heading{display:block;padding-right:0}.logo{width:40px;height:40px;font-size:1.45rem;border-radius:11px;margin-bottom:9px}
- .star{top:7px;right:5px}h2{font-size:1.03rem}article p{font-size:.88rem}small{font-size:.78rem}
- .list a{display:block;padding:14px}.list .heading{display:flex;width:auto;padding-right:30px}.list .logo{margin:0}.list .star{top:13px}.list p{margin-top:8px}
- footer{margin-top:26px;font-size:.8rem}
-}
-@media(max-width:380px){.tabs button{padding:0 5px}.intro{padding-inline:12px}.intro p{font-size:.83rem}h1 svg{display:none}article a{padding:12px 10px}}
-@media(prefers-reduced-motion:reduce){article{transition:none}article:hover{transform:none}}
-</style>
+<link rel="stylesheet" href="style.css">
+<script defer src="app.js"></script>
 </head>
 <body>
 <svg xmlns="http://www.w3.org/2000/svg" width="0" height="0" style="position:absolute" aria-hidden="true">
@@ -119,33 +40,68 @@ footer{margin-top:44px;padding:22px 0 32px;border-top:1px solid var(--rule);colo
   <symbol id="i-star" viewBox="0 0 24 24"><path d="m12 2 3.1 6.4 7 1-5.05 4.95 1.2 7L12 18l-6.25 3.35 1.2-7L1.9 9.4l7-1Z"/></symbol>
   <symbol id="i-list" viewBox="0 0 24 24"><path d="M8 5h13M8 12h13M8 19h13M3 5h.5M3 12h.5M3 19h.5"/></symbol>
 </svg>
-<header><div class="wrap row">
+<header>
+<div class="wrap row">
   <a class="brand" href="./" aria-label="ruHenry 的推荐站首页">
-    <svg width="37" height="37" viewBox="0 0 40 40" aria-hidden="true"><rect x="3" y="5" width="28" height="32" rx="6" fill="#93bcff" transform="rotate(-10 17 21)"/><rect x="9" y="3" width="28" height="34" rx="6" fill="#345fea"/><path d="M17 3h12v18l-6-4-6 4Z" fill="white"/></svg>
+    <svg width="34" height="36" viewBox="0 0 36 38" fill="none" aria-hidden="true">
+      <path d="M3 9Q2 5 6 4L21 1Q25 0 26 4L31 29L18 25L8 34Z" fill="currentColor"/>
+      <path d="M10 9Q10 5 14 5H30Q34 5 34 9V36L22 29L10 36Z" fill="#fa602c" stroke="var(--paper)" stroke-width="2"/>
+      <path d="M22 10Q23 16 29 17Q23 18 22 24Q21 18 15 17Q21 16 22 10" fill="white"/>
+    </svg>
     <b>ruHenry</b><span>的推荐站</span>
   </a>
-  <a class="submit" href="https://github.com/ruHenry/ruhenry.github.io/issues/new?title=推荐网站&amp;body=网站名称：%0A网址：%0A推荐理由：" target="_blank" rel="noopener noreferrer" title="通过 GitHub Issues 推荐网站（公开）"><svg class="icon send" aria-hidden="true"><use href="#i-send"/></svg>推荐网站</a>
-  <button class="interactive" id="theme" aria-label="切换明暗主题"><svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg><svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg></button>
-</div></header>
+  <a class="submit" href="https://github.com/ruHenry/ruhenry.github.io/issues/new?title=推荐网站&amp;body=网站名称：%0A网址：%0A推荐理由：" target="_blank" rel="noopener noreferrer" title="通过 GitHub Issues 推荐网站（公开）">
+    <svg class="icon send" aria-hidden="true"><use href="#i-send"/></svg>
+    推荐网站
+  </a>
+  <button class="interactive" id="theme" aria-label="深色模式" title="切换明暗主题">
+    <svg class="icon moon" aria-hidden="true"><use href="#i-moon"/></svg>
+    <svg class="icon sun" aria-hidden="true"><use href="#i-sun"/></svg>
+  </button>
+</div>
+</header>
 <main class="wrap">
   <section class="hero">
-    <canvas aria-hidden="true"></canvas>
     <div class="intro">
-      <h1>好站收藏夹<svg viewBox="0 0 36 36" width="36" aria-hidden="true"><path fill="#ffbc27" d="M13 3h4v8h4v4h7v4h-7v4h-4v8h-4v-8H9v-4H2v-4h7v-4h4zM29 1h3v4h4v3h-4v4h-3V8h-4V5h4z"/></svg></h1>
+      <h1>好站收藏夹<span aria-hidden="true">.</span></h1>
       <p>找一部好电影，读一本好书。</p>
-      <div class="search interactive" role="search"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" placeholder="搜索网站、域名或关键词" aria-label="搜索网站、域名或关键词" autocomplete="off" maxlength="100"><kbd aria-hidden="true">/</kbd><button id="clear" hidden aria-label="清空搜索"><svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg></button></div>
+      <div class="search interactive" role="search">
+        <svg class="icon" aria-hidden="true"><use href="#i-search"/></svg>
+        <input type="search" id="query" placeholder="搜索网站、域名或关键词…" aria-label="搜索网站、域名或关键词" autocomplete="off" maxlength="100">
+        <kbd aria-hidden="true">/</kbd>
+        <button id="clear" hidden aria-label="清空搜索">
+          <svg class="icon x" aria-hidden="true"><use href="#i-x"/></svg>
+        </button>
+      </div>
     </div>
+    <img class="art" src="reading.svg" width="520" height="260" alt="">
   </section>
-  <div class="row interactive">
+  <div class="row interactive toolbar">
     <div class="tabs" role="group" aria-label="网站分类">
-      <button data-filter="all" aria-pressed="true"><svg class="icon all" aria-hidden="true"><use href="#i-all"/></svg><b style="font-weight:inherit">全部<span>网站</span></b></button>
-      <button data-filter="movie" aria-pressed="false"><svg class="icon movie" aria-hidden="true"><use href="#i-movie"/></svg><b style="font-weight:inherit">影视剧集</b></button>
-      <button data-filter="novel" aria-pressed="false"><svg class="icon novel" aria-hidden="true"><use href="#i-novel"/></svg><b style="font-weight:inherit">小说阅读</b></button>
-      <button data-filter="star" aria-pressed="false"><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg><b style="font-weight:inherit"><span>我的</span>收藏</b></button>
+      <button data-filter="all" aria-pressed="true">
+        <svg class="icon all" aria-hidden="true"><use href="#i-all"/></svg>
+        全部<span>网站</span>
+      </button>
+      <button data-filter="movie" aria-pressed="false">
+        <svg class="icon movie" aria-hidden="true"><use href="#i-movie"/></svg>
+        影视剧集
+      </button>
+      <button data-filter="novel" aria-pressed="false">
+        <svg class="icon novel" aria-hidden="true"><use href="#i-novel"/></svg>
+        小说阅读
+      </button>
+      <button data-filter="star" aria-pressed="false">
+        <svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg>
+        <span>我的</span>收藏
+      </button>
     </div>
     <div class="views" role="group" aria-label="排列方式">
-      <button data-view="grid" aria-label="网格视图" title="网格视图" aria-pressed="true"><svg class="icon all" aria-hidden="true"><use href="#i-all"/></svg></button>
-      <button data-view="list" aria-label="列表视图" title="列表视图" aria-pressed="false"><svg class="icon list" aria-hidden="true"><use href="#i-list"/></svg></button>
+      <button data-view="grid" aria-label="网格视图" title="网格视图" aria-pressed="true">
+        <svg class="icon all" aria-hidden="true"><use href="#i-all"/></svg>
+      </button>
+      <button data-view="list" aria-label="列表视图" title="列表视图" aria-pressed="false">
+        <svg class="icon list" aria-hidden="true"><use href="#i-list"/></svg>
+      </button>
     </div>
   </div>
   <p id="count" class="sr" role="status"></p>
@@ -156,35 +112,42 @@ footer{margin-top:44px;padding:22px 0 32px;border-top:1px solid var(--rule);colo
           <span class="logo" aria-hidden="true" style="background:#13ab52">豆</span>
           <div><h2>豆瓣电影</h2><small>movie.douban.com</small></div>
         </div>
-        <p>看影评、查评分，从片单里挑一部好电影。</p>
+        <p>查评分、看影评，发现好电影。</p>
       </a>
     </article>
     <article data-group="movie" id="tencent" data-tags="tencent tengxun">
       <a href="https://v.qq.com/" target="_blank" rel="noopener noreferrer">
         <div class="heading">
-          <span class="logo" aria-hidden="true" style="background:#f0f7ff"><svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path fill="#13c965" d="M8 10Q8 1 17 5L42 19Q49 24 42 29L17 43Q8 47 8 38Z"/><path fill="#08adff" d="M5 12Q5 5 13 9L34 21Q39 24 34 27L13 39Q5 43 5 36Z"/><path fill="#ffae17" d="M13 15Q13 11 17 13L33 22Q36 24 33 26L17 35Q13 37 13 33Z"/><path d="M18 18 29 24 18 30Z"/></svg></span>
+          <span class="logo" aria-hidden="true" style="background:#f0f7ff">
+            <svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path fill="#13c965" d="M8 10Q8 1 17 5L42 19Q49 24 42 29L17 43Q8 47 8 38Z"/><path fill="#08adff" d="M5 12Q5 5 13 9L34 21Q39 24 34 27L13 39Q5 43 5 36Z"/><path fill="#ffae17" d="M13 15Q13 11 17 13L33 22Q36 24 33 26L17 35Q13 37 13 33Z"/><path d="M18 18 29 24 18 30Z"/></svg>
+          </span>
           <div><h2>腾讯视频</h2><small>v.qq.com</small></div>
         </div>
-        <p>追热门剧集，也能看综艺、电影和动漫。</p>
+        <p>追热门剧集、综艺、电影和动漫。</p>
       </a>
     </article>
     <article data-group="movie" id="libvio" data-tags="电影 剧集 在线">
       <a href="https://libviofabu.com/" target="_blank" rel="noopener noreferrer">
         <div class="heading">
-          <span class="logo" aria-hidden="true" style="background:#202037"><svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path fill="#a68aff" d="M12 10h7v21h17v7H12Z"/><path d="m24 10 14 8-14 8Z"/></svg></span>
+          <span class="logo" aria-hidden="true" style="background:#202037">
+            <svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path fill="#a68aff" d="M12 10h7v21h17v7H12Z"/><path d="m24 10 14 8-14 8Z"/></svg>
+          </span>
           <div><h2>LIBVIO</h2><small>libviofabu.com</small></div>
         </div>
-        <p>影视与动漫入口，打开发布页选择可用线路。</p>
+        <p>从发布页选择影视和动漫线路。</p>
       </a>
     </article>
-    <article data-group="movie" id="gying" data-tags="wuming 下载">
-      <a href="https://www.gying.si/" target="_blank" rel="noopener noreferrer">
+    <article data-group="movie" id="gying" data-tags="wuming 下载 gying 无名 教父.com">
+      <a href="https://www.星际穿越.com/" target="_blank" rel="noopener noreferrer">
         <div class="heading">
-          <span class="logo" aria-hidden="true" style="background:#3975ed"><svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M36 15a16 16 0 1 0 3 9H24" fill="none" stroke="white" stroke-width="5.5" stroke-linecap="round"/><path d="m21 16 9 5-9 5Z" fill="#89e3ff"/></svg></span>
-          <div><h2>无名小站</h2><small>gying.si</small></div>
+          <span class="logo" aria-hidden="true" style="background:#3975ed">
+            <svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M36 15a16 16 0 1 0 3 9H24" fill="none" stroke="white" stroke-width="5.5" stroke-linecap="round"/><path d="m21 16 9 5-9 5Z" fill="#89e3ff"/></svg>
+          </span>
+          <div><h2>无名小站</h2><small>星际穿越.com</small></div>
         </div>
-        <p>进入后点「获取新网址」，查看影视站新入口。</p>
+        <p>查找电影、剧集和动漫资源。</p>
       </a>
+      <a class="backup" href="https://www.教父.com/" target="_blank" rel="noopener noreferrer" aria-label="无名小站备用入口（教父.com）">备用入口 ↗</a>
     </article>
     <article data-group="novel" id="qidian" data-tags="qidian 网文">
       <a href="https://www.qidian.com/" target="_blank" rel="noopener noreferrer">
@@ -192,16 +155,18 @@ footer{margin-top:44px;padding:22px 0 32px;border-top:1px solid var(--rule);colo
           <span class="logo" aria-hidden="true" style="background:#e93740">起</span>
           <div><h2>起点中文网</h2><small>qidian.com</small></div>
         </div>
-        <p>按榜单挑小说，追读玄幻、科幻和都市连载。</p>
+        <p>看小说榜单，追读热门网文连载。</p>
       </a>
     </article>
     <article data-group="novel" id="weread" data-tags="微信 weixin 阅读">
       <a href="https://weread.qq.com/" target="_blank" rel="noopener noreferrer">
         <div class="heading">
-          <span class="logo" aria-hidden="true" style="background:#277bfa"><svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M23 17Q15 11 6 13v21q10-1 17 5ZM26 17q7-6 16-4v21q-9-1-16 5Z"/><path d="m25 14 2-8 10-3-1 6Z" fill="#80e5ff"/></svg></span>
+          <span class="logo" aria-hidden="true" style="background:#277bfa">
+            <svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M23 17Q15 11 6 13v21q10-1 17 5ZM26 17q7-6 16-4v21q-9-1-16 5Z"/><path d="m25 14 2-8 10-3-1 6Z" fill="#80e5ff"/></svg>
+          </span>
           <div><h2>微信读书</h2><small>weread.qq.com</small></div>
         </div>
-        <p>读电子书、做笔记，手机和电脑同步进度。</p>
+        <p>读电子书、记笔记，跨设备同步。</p>
       </a>
     </article>
     <article data-group="novel" id="zxcs" data-tags="zhixuan 下载">
@@ -210,224 +175,30 @@ footer{margin-top:44px;padding:22px 0 32px;border-top:1px solid var(--rule);colo
           <span class="logo" aria-hidden="true" style="background:#148e93">知</span>
           <div><h2>知轩藏书</h2><small>zxcs.info</small></div>
         </div>
-        <p>按书名或作者查找完本小说和精校版 TXT。</p>
+        <p>按书名或作者查找精校版小说。</p>
       </a>
     </article>
     <article data-group="novel" id="douban-book" data-tags="douban 阅读">
       <a href="https://book.douban.com/" target="_blank" rel="noopener noreferrer">
         <div class="heading">
-          <span class="logo" aria-hidden="true" style="background:#90663f"><svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M12 11a5 5 0 0 1 5-5h20v29H17a3 3 0 0 0 0 6h20" fill="none" stroke="white" stroke-width="3.4"/><path d="M12 11h3v27h-3ZM22 7h8v16l-4-3-4 3Z"/></svg></span>
+          <span class="logo" aria-hidden="true" style="background:#90663f">
+            <svg viewBox="0 0 48 48" fill="white" aria-hidden="true"><path d="M12 11a5 5 0 0 1 5-5h20v29H17a3 3 0 0 0 0 6h20" fill="none" stroke="white" stroke-width="3.4"/><path d="M12 11h3v27h-3ZM22 7h8v16l-4-3-4 3Z"/></svg>
+          </span>
           <div><h2>豆瓣读书</h2><small>book.douban.com</small></div>
         </div>
-        <p>浏览新书和书评，把感兴趣的书加入想读清单。</p>
+        <p>浏览新书和书评，整理想读清单。</p>
       </a>
     </article>
   </div>
   <div hidden id="empty"><p></p><button id="reset">查看全部网站</button></div>
 </main>
 <div class="wrap">
-  <footer class="row"><span>更新于 <time datetime="2026-12-15">2026.12.15</time></span><a href="https://github.com/ruHenry/ruhenry.github.io/issues/new?title=链接失效&amp;body=网站名称：%0A遇到的问题：" target="_blank" rel="noopener noreferrer">反馈失效链接</a></footer>
+  <footer class="row">
+    <span>更新于 <time datetime="2026-12-20">2026.12.20</time></span>
+    <a href="https://github.com/ruHenry/ruhenry.github.io/issues/new?title=链接失效&amp;body=网站名称：%0A遇到的问题：" target="_blank" rel="noopener noreferrer">反馈失效链接 ↗</a>
+  </footer>
 </div>
 <div role="status" id="toast"></div>
 <template id="favorite"><button class="star"><svg class="icon favorite" aria-hidden="true"><use href="#i-star"/></svg></button></template>
-<script>
-const $ = s => document.querySelector(s);
-const cards = [...document.querySelectorAll('article')];
-const query = $('#query');
-const favorites = new Set((read('favorites') || '').split(',').filter(id => cards.some(c => c.id === id)));
-let category = 'all', timer;
-function announce(message) {
-  $('#toast').textContent = message;
-  clearTimeout(timer);
-  timer = setTimeout(() => $('#toast').textContent = '', 2300);
-}
-function save(key, value) {
-  try { localStorage.setItem('rh.'+key,value); return true }
-  catch { announce('浏览器未允许存储，本次更改仅在当前页有效'); return false }
-}
-function syncButtons(attr, selected) {
-  document.querySelectorAll('[data-'+attr+']').forEach(b => b.setAttribute('aria-pressed',b.dataset[attr] === selected));
-}
-function filter() {
-  const terms = query.value.toLowerCase().trim().split(/\s+/);
-  let visible = 0;
-  cards.forEach(card => {
-    const group = card.dataset.group, saved = favorites.has(card.id);
-    const matches = category === 'all' || category === group || (category === 'star' && saved);
-    card.hidden = !matches || !terms.every(term => card.searchText.includes(term));
-    if (!card.hidden) visible++;
-    const button = card.querySelector('button');
-    button.setAttribute('aria-pressed',saved);
-    button.title = (saved?'取消收藏':'收藏') + card.querySelector('h2').textContent;
-  });
-  syncButtons('filter',category);
-  $('kbd').hidden = !!query.value;
-  $('#clear').hidden = !query.value;
-  $('#count').textContent = '共 '+visible+' 个网站';
-  $('#empty').hidden = visible > 0;
-  $('#empty p').textContent = category === 'star' && !favorites.size ? '点亮网站右上角的星标，就能在这里找到它。' : '没有匹配的网站，试试其他关键词或分类。';
-}
-cards.forEach(card => {
-  const tag = card.dataset.group === 'movie' ? '影视剧集 电影 电视剧' : '小说阅读 读书';
-  card.searchText = [card.textContent,card.querySelector('a').hostname,card.dataset.tags,tag].join(' ').toLowerCase();
-  const button = $('#favorite').content.firstElementChild.cloneNode(true);
-  button.setAttribute('aria-label','收藏'+card.querySelector('h2').textContent);
-  button.onclick = () => {
-    const adding = !favorites.has(card.id);
-    if (adding) favorites.add(card.id); else favorites.delete(card.id);
-    if (save('favorites',[...favorites].join(','))) announce(adding ? '已收藏到此浏览器' : '已取消收藏');
-    filter();
-    if (card.hidden) ($('article:not([hidden]) button') || $('#reset')).focus();
-  };
-  card.append(button);
-});
-function resetSearch() { query.value = ''; filter(); query.focus() }
-$('#clear').onclick = resetSearch;
-$('#reset').onclick = () => {category = 'all'; resetSearch()};
-query.oninput = filter;
-document.addEventListener('keydown', e => {
-  if (e.altKey || e.ctrlKey || e.metaKey || e.isComposing) return;
-  if (e.key === '/' && e.target !== query) { e.preventDefault(); query.focus() }
-  if (e.key === 'Escape' && e.target === query) {e.preventDefault(); resetSearch()}
-});
-document.querySelectorAll('[data-filter]').forEach(b => {
-  b.onclick = () => { category = b.dataset.filter; filter() };
-});
-function setView(value) {
-  $('#sites').classList.toggle('list',value === 'list');
-  syncButtons('view',value);
-}
-document.querySelectorAll('[data-view]').forEach(b => {
-  b.onclick = () => {setView(b.dataset.view); save('view',b.dataset.view)};
-});
-setView(read('view') === 'list'?'list':'grid');
-if (['#movie','#novel'].includes(location.hash)) category=location.hash.slice(1);
-filter();
-$('#theme').onclick = () => {
-  const mode = document.documentElement.dataset.theme === 'dark'?'light':'dark';
-  setTheme(mode); save('theme', mode); landscape();
-};
-systemTheme.onchange = () => { if (!read('theme')) { setTheme(); landscape() } };
-</script>
-<script>
-// Draw the banner on a low-resolution grid so the scenery can follow the viewport.
-function landscape() {
-  const canvas = $('canvas'), ctx = canvas.getContext('2d');
-  const night = document.documentElement.dataset.theme === 'dark';
-  const small = matchMedia('(max-width:680px)').matches;
-  const H = canvas.height = small ? 128 : 104;
-  const W = canvas.width = Math.round(H*canvas.clientWidth/canvas.clientHeight);
-  const x0 = Math.round(W*(small ? .74 : .755)), base = small?89:98;
-  let seed = 163;
-  const rand = () => (seed = seed*16807%2147483647)/2147483647;
-  function rect(x,y,w,h,c) {ctx.fillStyle=c;ctx.fillRect(Math.round(x),Math.round(y),w,h)}
-  function disk(x,y,r,c) {
-    for(let i=-r;i<=r;i++){
-      const a = Math.round(Math.sqrt(r*r-i*i));
-      rect(x-a,y+i,2*a+1,1,c);
-    }
-  }
-  const sky=ctx.createLinearGradient(0,0,0,H);
-  sky.addColorStop(0,night?'#172358':'#78bcff');
-  sky.addColorStop(.78,night?'#8869b8':'#f0faff');
-  rect(0,0,W,H,sky);
-  if(night){
-    for(let i=0;i<90;i++)rect(rand()*W,rand()*60,1,1,'#fff6cf');
-    disk(x0-55,22,10,'#fff4c1');
-  }
-  function cloud(x,y,s) {
-    const shade=night?'#524d97':'#def1ff', light=night?'#6c67ad':'#fff';
-    for(const [dx,dy,w,h] of [[0,0,47,2],[4,-3,38,4],[8,-5,31,4],[11,-7,14,4],[15,-11,16,7],[18,-14,10,6],[21,-15,5,2],[27,-8,7,5],[35,-6,6,4],[40,-2,5,3],[-6,3,11,1],[40,4,12,1]]) {
-      rect(x+dx*s,y+dy*s,w*s,h*s,dy>=0?shade:light);
-    }
-  }
-  cloud(x0-112,31,1);cloud(x0-89,48,1);cloud(x0+39,45,2);cloud(x0+67,15,1);cloud(x0-191,35,2);
-  function ridge(y,swing,phase,c,side){
-    let walk=0;
-    for(let x=0;x<W;x++){
-      walk=.93*walk+(rand()-.5)*1.6;
-      const wave=Math.sin(x*.053+phase)+.38*Math.sin(x*.098+phase);
-      const top=Math.round(y+wave*swing+walk);
-      rect(x,top,1,H,c);
-      if(side && Math.cos(x*.053+phase)<-.16)rect(x,top,1,Math.round(2+rand()*5),side);
-    }
-  }
-  ridge(62,8,2,night?'#504790':'#a5cdff',night?'#7064b3':'#c8e4ff');
-  ridge(71,6,5,night?'#393a78':'#75b4ec');
-  ridge(78,4,0,night?'#2e3466':'#60acbc');
-  function pine(x,y,h,shade,light){
-    rect(x,y-h,1,h,shade);
-    for(let j=3;j<h;j+=3){
-      const k=Math.floor(j*.22);
-      rect(x-k,y-h+j,2*k+1,2,shade);rect(x-k,y-h+j,k,1,light);
-      rect(x-k+1,y-h+j-1,k*2-1,1,shade);
-    }
-  }
-  for(let i=0;i<W;i+=3)pine(i,86,Math.floor(7+rand()*14),night?'#223460':'#368b94',night?'#44558a':'#5fa6a9');
-  for(const [dx,h] of [[-76,25],[-64,39],[-54,22],[57,31],[66,45],[81,29],[90,40]]) pine(x0+dx,90,h,night?'#192747':'#236d79',night?'#34547a':'#489790');
-  const grass = night?['#1e3852','#2a5462','#37716e','#699a87']:['#38996e','#6fc15c','#a1df59','#dbf770'];
-  for(let x=0;x<W;x++){
-    const top=Math.round(base-13+3*Math.sin(x/25)+rand()*2);
-    rect(x,top,1,H,grass[1]);rect(x,top,1,3,grass[2]);
-    if(rand()<.35)rect(x,top-2,1,3,grass[2]);
-    for(let y=top;y<H;y+=2+Math.floor(rand()*7))rect(x,y,1+Math.floor(rand()*4),1,grass[Math.floor(rand()*4)]);
-  }
-  for(let i=0;i<32;i++){
-    const x=x0-104+rand()*215, y=base-10+rand()*16;
-    if(Math.abs(x-x0)<33)continue;
-    rect(x,y,1,5,grass[0]);rect(x-1,y+3,3,1,grass[0]);
-    const petal=night?'#e3bbff':(i%3?'#fff':'#ffb2b1');
-    rect(x-2,y,5,1,petal);rect(x-1,y-1,3,3,petal);rect(x,y,1,1,'#ffad24');
-  }
-  ctx.save();ctx.translate(x0,base-88);
-  const ink='#202c4b', white='#fff9df', shade='#e6bc91';
-  function book(x,y,w,cover,shadow,reverse){
-    ctx.save();ctx.translate(x,y);if(reverse){ctx.translate(w,0);ctx.scale(-1,1)}
-    rect(0,0,w,10,ink);rect(-2,2,3,6,ink);rect(0,1,w-1,8,shadow);
-    rect(1,1,w-2,2,cover);rect(-1,3,5,4,cover);rect(4,2,w-4,6,ink);
-    rect(5,3,w-6,4,white);rect(5,3,w-6,1,shade);rect(8,5,w-14,1,'#f3d7a5');
-    rect(1,3,1,4,white);ctx.restore();
-  }
-  rect(-34,86,74,2,grass[0]);
-  book(-28,77,58,'#5676ff','#2b49ac',false);
-  book(-31,68,54,'#ff9471','#da5462',true);
-  book(-24,59,53,'#70e7ce','#29a493',false);
-  rect(-16,72,4,8,'#ce3f44');rect(-15,72,3,6,'#ff6f57');
-  // Orange tabby, tail and headphones
-  const orange='#ffac45',gold='#ffce64',stripe='#e47730',pink='#ff927a';
-  const tail=[[12,55],[20,56],[26,54],[31,50],[34,44],[34,40],[32,37]];
-  for(const r of [5,3])tail.forEach(([x,y],i)=>disk(x,y,r,r===5?ink:(i===6?white:i%2?orange:stripe)));
-  rect(-13,38,27,21,ink);rect(-16,46,34,12,ink);rect(-11,40,23,17,orange);rect(-14,47,30,10,orange);
-  rect(12,48,4,2,stripe);rect(13,52,3,2,stripe);
-  rect(-8,44,15,14,white);rect(-5,48,1,9,shade);rect(5,49,1,8,shade);
-  for(const x of [-16,-4,8]){rect(x,54,10,6,ink);rect(x+1,54,8,4,white);rect(x+3,56,1,2,shade)}
-  // Pixel rows are mirrored around the face.
-  for(const dir of [-1,1]){
-    ctx.save();ctx.scale(dir,1);
-    function half(rows,c){for(const [x,y,w,h] of rows)rect(x,y,w,h,c)}
-    half([[0,3,9,3],[8,5,6,3],[13,7,4,4],[16,10,4,4],[19,13,3,12]],ink);
-    half([[0,4,8,1],[8,6,5,1],[13,8,3,1],[17,11,2,2],[20,15,1,8]],'#5480f6');
-    half([[0,14,17,29],[0,42,12,3],[15,21,5,18],[11,11,7,13],[13,9,4,5],[9,13,5,4],[17,16,2,8],[0,12,6,4]],ink);
-    half([[0,15,15,26],[0,41,11,2],[15,20,2,19],[13,13,3,9],[11,15,4,5],[14,11,2,5],[0,14,6,2]],orange);
-    half([[0,14,6,2],[5,16,5,2],[11,15,2,2],[13,13,2,2]],gold);
-    half([[14,15,1,5],[12,17,3,3]],pink);
-    half([[0,14,1,6],[4,15,2,4],[13,24,4,2],[14,28,3,2]],stripe);
-    half([[0,31,6,11],[5,35,9,6],[11,34,5,5],[0,38,10,5],[0,28,3,5]],white);
-    half([[6,26,4,6],[7,25,2,8]],ink);rect(6,26,2,2,'#fff');
-    rect(10,33,4,2,pink);rect(0,34,1,2,ink);rect(1,36,3,1,ink);rect(4,35,1,1,ink);
-    rect(0,33,2,1,'#994740');
-    half([[18,22,6,16],[20,24,6,12],[17,24,3,12]],ink);
-    half([[19,24,4,12],[23,26,2,8]],'#3458c8');rect(19,24,2,10,'#7295ff');rect(20,24,2,2,'#d5eeff');
-    ctx.restore();
-  }
-  for(const [x,y] of [[-36,19],[30,9]]){
-    const color=night?'#ffda6c':'#293d71';
-    rect(x,y,2,10,color);rect(x-4,y+8,6,3,color);rect(x-3,y+7,4,5,color);rect(x+2,y+1,3,3,color);rect(x+4,y+3,2,3,color);
-  }
-  ctx.restore();
-}
-landscape();
-new ResizeObserver(landscape).observe($('.hero'));
-</script>
 </body>
 </html>
